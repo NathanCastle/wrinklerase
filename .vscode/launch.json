@@ -1,0 +1,21 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Wrinklerase",
+      "type": "lldb-dap",
+      "request": "launch",
+      "program": "${workspaceFolder}/.build/xcode/Build/Products/Debug/Wrinklerase.app/Contents/MacOS/Wrinklerase",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build (Debug)"
+    },
+    {
+      "name": "Marketing page",
+      "type": "editor-browser",
+      "request": "launch",
+      "webRoot": "${workspaceFolder}/docs",
+      "url": "http://127.0.0.1:8787/",
+      "preLaunchTask": "Serve marketing page"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build (Debug)",
+      "type": "process",
+      "command": "xcodebuild",
+      "args": [
+        "-project",
+        "Wrinklerase.xcodeproj",
+        "-scheme",
+        "Wrinklerase",
+        "-configuration",
+        "Debug",
+        "-derivedDataPath",
+        ".build/xcode",
+        "-destination",
+        "platform=macOS,arch=arm64",
+        "-quiet",
+        "build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "silent",
+        "revealProblems": "onProblem"
+      },
+      "problemMatcher": {
+        "owner": "xcodebuild",
+        "source": "xcodebuild",
+        "fileLocation": "absolute",
+        "pattern": {
+          "regexp": "^(/.+?):(\\d+):(\\d+): (?:fatal )?(error|warning): (.+)$",
+          "file": 1,
+          "line": 2,
+          "column": 3,
+          "severity": 4,
+          "message": 5
+        }
+      }
+    },
+    {
+      "label": "Serve marketing page",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-u",
+        "-m",
+        "http.server",
+        "8787",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "docs"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "presentation": {
+        "reveal": "silent"
+      },
+      "problemMatcher": {
+        "owner": "http-server",
+        "pattern": {
+          "regexp": "^(OSError): (.+)$",
+          "file": 1,
+          "message": 2
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^Starting",
+          "endsPattern": "^Serving HTTP on"
+        }
+      }
+    }
+  ]
+}
