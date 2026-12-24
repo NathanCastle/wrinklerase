@@ -13,6 +13,8 @@ It checks the webcam three times a second with [MediaPipe Face Landmarker](https
 
 Get the latest DMG from [Releases](https://github.com/NathanCastle/wrinklerase/releases). Requires an Apple Silicon Mac with macOS 14 or later.
 
+The app isn’t notarized by Apple, so macOS blocks it the first time you open it. To allow it, go to System Settings > Privacy & Security, scroll down, and click **Open Anyway**.
+
 Allow camera access, then choose **Calibrate to My Face** from the menu bar icon. If it warns too often or not enough, watch the live meter and move the sensitivity slider: the tick is the level that triggers a warning.
 
 ## Build it yourself
@@ -37,7 +39,10 @@ Frames are analyzed in memory and discarded. The app is sandboxed without networ
 
 - `Wrinklerase/Core`: MediaPipe wrapper, scoring, calibration, and hold detection. No UI or camera code.
 - `Wrinklerase/App`: camera capture, menu, and warning banner.
+- `scripts/make-dmg.sh`: builds the DMG for a release.
 - `docs`: the marketing page, a static site served by GitHub Pages. Preview it by opening `docs/index.html`.
 - `WrinkleraseTests`: tests for Core. They never open the camera. Run them with `xcodebuild test` or ⌘U.
 
-`face_landmarker.task` comes from [litert-community/MediaPipe-FaceLandmarker](https://huggingface.co/litert-community/MediaPipe-FaceLandmarker).
+## License
+
+[MIT](LICENSE). The app includes Google's MediaPipe, which has [its own license](Wrinklerase/Resources/MediaPipe-LICENSE.txt), and `face_landmarker.task` from [litert-community/MediaPipe-FaceLandmarker](https://huggingface.co/litert-community/MediaPipe-FaceLandmarker).
