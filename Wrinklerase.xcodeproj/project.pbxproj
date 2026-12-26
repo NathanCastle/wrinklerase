@@ -6,12 +6,9 @@
 	objectVersion = 77;
 	objects = {
 
-		DB0700000000000000000001 = {isa = PBXBuildFile; productRef = DB070000000000000000001E; };
-		DB0700000000000000000002 = {isa = PBXBuildFile; productRef = DB070000000000000000001F; };
 		DB0700000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Wrinklerase.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DB0700000000000000000004 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WrinkleraseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DB0700000000000000000050 = {isa = PBXBuildFile; productRef = DB0700000000000000000051; };
-		DB0700000000000000000052 = {isa = PBXBuildFile; productRef = DB0700000000000000000053; };
 		DB0700000000000000000054 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Wrinklerase.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DB0700000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Config/Direct.entitlements; sourceTree = "<group>"; };
 		DB0700000000000000000055 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Config/AppStore.entitlements; sourceTree = "<group>"; };
@@ -57,7 +54,7 @@
 		DB0700000000000000000015 = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = (DB0700000000000000000001, DB0700000000000000000050);
+			files = (DB0700000000000000000050);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		DB0700000000000000000016 = {
@@ -75,7 +72,7 @@
 		DB0700000000000000000018 = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = (DB0700000000000000000002);
+			files = ();
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		DB0700000000000000000019 = {
@@ -92,7 +89,7 @@
 			dependencies = ();
 			fileSystemSynchronizedGroups = (DB070000000000000000000A, DB070000000000000000000B, DB070000000000000000000C);
 			name = Wrinklerase;
-			packageProductDependencies = (DB070000000000000000001E, DB0700000000000000000051);
+			packageProductDependencies = (DB0700000000000000000051);
 			productName = Wrinklerase;
 			productReference = DB0700000000000000000003;
 			productType = "com.apple.product-type.application";
@@ -106,7 +103,7 @@
 		DB0700000000000000000058 = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = (DB0700000000000000000052);
+			files = ();
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		DB0700000000000000000059 = {
@@ -123,7 +120,7 @@
 			dependencies = ();
 			fileSystemSynchronizedGroups = (DB070000000000000000000A, DB070000000000000000000B, DB070000000000000000000C);
 			name = "Wrinklerase App Store";
-			packageProductDependencies = (DB0700000000000000000053);
+			packageProductDependencies = ();
 			productName = Wrinklerase;
 			productReference = DB0700000000000000000054;
 			productType = "com.apple.product-type.application";
@@ -136,7 +133,7 @@
 			dependencies = ();
 			fileSystemSynchronizedGroups = (DB070000000000000000000B, DB070000000000000000000C, DB070000000000000000000D);
 			name = WrinkleraseTests;
-			packageProductDependencies = (DB070000000000000000001F);
+			packageProductDependencies = ();
 			productName = WrinkleraseTests;
 			productReference = DB0700000000000000000004;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -150,17 +147,12 @@
 			knownRegions = (en, Base);
 			mainGroup = DB070000000000000000000E;
 			minimizedProjectReferenceProxies = 1;
-			packageReferences = (DB0700000000000000000020, DB070000000000000000005C);
+			packageReferences = (DB070000000000000000005C);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DB070000000000000000000F;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (DB0700000000000000000028, DB070000000000000000005A, DB0700000000000000000029);
-		};
-		DB0700000000000000000020 = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/google-ai-edge/mediapipe";
-			requirement = { kind = exactVersion; version = 1.5.0; };
 		};
 		DB070000000000000000005C = {
 			isa = XCRemoteSwiftPackageReference;
@@ -171,21 +163,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = DB070000000000000000005C;
 			productName = Sparkle;
-		};
-		DB0700000000000000000053 = {
-			isa = XCSwiftPackageProductDependency;
-			package = DB0700000000000000000020;
-			productName = MediaPipeTasksVision;
-		};
-		DB070000000000000000001E = {
-			isa = XCSwiftPackageProductDependency;
-			package = DB0700000000000000000020;
-			productName = MediaPipeTasksVision;
-		};
-		DB070000000000000000001F = {
-			isa = XCSwiftPackageProductDependency;
-			package = DB0700000000000000000020;
-			productName = MediaPipeTasksVision;
 		};
 		DB070000000000000000003C /* Debug */ = {
 			isa = XCBuildConfiguration;

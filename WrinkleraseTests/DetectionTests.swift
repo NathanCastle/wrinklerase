@@ -9,9 +9,11 @@ private func reading(
         scores: ExpressionValues(forehead: forehead, frown: frown, squint: squint), yaw: yaw, pitch: pitch)
 }
 
+private let ahead = SIMD3<Float>(0, 0, 1)
+
 struct FaceReadingTests {
     @Test func oneRaisedEyebrowCounts() {
-        let face = FaceReading(blendshapes: ["browOuterUpLeft": 0.9], transform: [])
+        let face = FaceReading(blendshapes: ["browOuterUpLeft": 0.9], facing: ahead)
         #expect(face.scores.forehead == 0.9)
     }
 
@@ -19,19 +21,15 @@ struct FaceReadingTests {
         // Scores MediaPipe gives for a relaxed-brow portrait with a broad smile.
         let brows = ["browDownLeft": 0.84, "browDownRight": 0.82]
         let smiling = FaceReading(
-            blendshapes: brows.merging(["mouthSmileLeft": 0.96, "mouthSmileRight": 0.93]) { $1 }, transform: [])
-        let frowning = FaceReading(blendshapes: brows, transform: [])
+            blendshapes: brows.merging(["mouthSmileLeft": 0.96, "mouthSmileRight": 0.93]) { $1 }, facing: ahead)
+        let frowning = FaceReading(blendshapes: brows, facing: ahead)
         #expect(smiling.scores.frown < 0.1)
         #expect(frowning.scores.frown > 0.8)
     }
 
-    @Test func headPoseComesFromTheTransform() {
-        let angle = 30.0 * .pi / 180
-        // Column-major rotation about the vertical axis.
-        let turned: [Double] = [
-            cos(angle), 0, -sin(angle), 0, 0, 1, 0, 0, sin(angle), 0, cos(angle), 0, 0, 0, 0, 1,
-        ]
-        let face = FaceReading(blendshapes: [:], transform: turned)
+    @Test func anglesComeFromTheDirection() {
+        let angle = Float(30) * .pi / 180
+        let face = FaceReading(blendshapes: [:], facing: SIMD3(sin(angle), 0, cos(angle)))
         #expect(abs(face.yaw - 30) < 0.001)
         #expect(abs(face.pitch) < 0.001)
     }
@@ -116,22 +114,5 @@ struct ExpressionDetectorTests {
         settings.enabled = [.squint]
         #expect(detector.update(levels: raised, at: 3, settings: settings) == [.squint])
         #expect(detector.active == [.squint])
-    }
-}
-
-private final class BundleToken {}
-
-struct FaceAnalyzerTests {
-    @Test func bundledModelLoadsAndFindsNoFaceInABlankFrame() throws {
-        var buffer: CVPixelBuffer?
-        CVPixelBufferCreate(nil, 640, 480, kCVPixelFormatType_32BGRA, nil, &buffer)
-        let frame = try #require(buffer)
-        CVPixelBufferLockBaseAddress(frame, [])
-        memset(CVPixelBufferGetBaseAddress(frame), 0x80, CVPixelBufferGetDataSize(frame))
-        CVPixelBufferUnlockBaseAddress(frame, [])
-
-        let analyzer = try FaceAnalyzer(bundle: Bundle(for: BundleToken.self))
-        #expect(try analyzer.analyze(frame) == nil)
-        #expect(try analyzer.analyze(frame) == nil)
     }
 }

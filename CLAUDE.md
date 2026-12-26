@@ -18,6 +18,12 @@ macOS shares the camera's format and frame rate between every app using it, so a
 - SwiftUI keeps rendering the menu after it closes. Don't publish frequently changing state unless the menu is visible.
 - About 15% of a core is macOS's own processing of the camera feed, including face and hand detection. It runs at the camera's full frame rate, even with gestures turned off in Control Center.
 
+## Face analysis
+
+- The models are MediaPipe's, converted by `scripts/convert-models.py`. Don't add the MediaPipe library itself: it has telemetry built in.
+- `FaceFinder` finds a face first, and Vision is the fallback for small ones. Vision alone misses many people wearing masks, so test changes to either with masked faces.
+- Saved calibrations depend on the scores. If a change to `FaceAnalyzer` or its helpers shifts them, people have to recalibrate, so compare scores before and after on the same frames.
+
 ## Conventions
 
 - Two targets share the source. Keep Sparkle code inside `#if SPARKLE`, because App Store apps can't include an updater.

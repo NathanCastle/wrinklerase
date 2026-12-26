@@ -3,7 +3,7 @@
 <plist version="1.0">
 <dict>
 	<!-- Deliberately no com.apple.security.network.client: nothing in this
-	     process, including MediaPipe's telemetry, can reach the network. -->
+	     process can reach the network. -->
 	<key>com.apple.security.app-sandbox</key>
 	<true/>
 	<key>com.apple.security.device.camera</key>

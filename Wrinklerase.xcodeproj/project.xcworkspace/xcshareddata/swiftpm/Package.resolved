@@ -1,15 +1,6 @@
 {
-  "originHash" : "80c232baa015982bd1a85cc7bb921723e1028adbfa014e5673efb0f4ba327cda",
+  "originHash" : "e721da7f9826abdffcb6185e886155efa2514bd6234475f1afa893e29eb258d6",
   "pins" : [
-    {
-      "identity" : "mediapipe",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/google-ai-edge/mediapipe",
-      "state" : {
-        "revision" : "e8d09278e6b868635011a1c95f2863772be20606",
-        "version" : "1.5.0"
-      }
-    },
     {
       "identity" : "sparkle",
       "kind" : "remoteSourceControl",

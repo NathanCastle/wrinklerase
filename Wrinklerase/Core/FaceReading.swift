@@ -1,4 +1,5 @@
 import Foundation
+import simd
 
 /// What one camera frame says about the face, before any per-user adjustment.
 struct FaceReading: Equatable, Sendable {
@@ -11,8 +12,8 @@ struct FaceReading: Equatable, Sendable {
 extension FaceReading {
     /// - Parameters:
     ///   - blendshapes: MediaPipe blendshape scores (0...1) by category name.
-    ///   - transform: Column-major 4x4 matrix from the canonical face to the camera.
-    init(blendshapes: [String: Double], transform: [Double]) {
+    ///   - facing: The direction the face is pointing. Z points at the camera, and Y up.
+    init(blendshapes: [String: Double], facing: SIMD3<Float>) {
         func score(_ name: String) -> Double { blendshapes[name] ?? 0 }
         func mean(_ name: String) -> Double { (score(name + "Left") + score(name + "Right")) / 2 }
 
@@ -27,14 +28,8 @@ extension FaceReading {
             squint: mean("eyeSquint")
         )
 
-        if transform.count == 16 {
-            // The third column is the direction the face is pointing.
-            let (x, y, z) = (transform[8], transform[9], transform[10])
-            yaw = atan2(x, z) * 180 / .pi
-            pitch = atan2(-y, hypot(x, z)) * 180 / .pi
-        } else {
-            yaw = 0
-            pitch = 0
-        }
+        let direction = SIMD3<Double>(facing)
+        yaw = atan2(direction.x, direction.z) * 180 / .pi
+        pitch = atan2(-direction.y, hypot(direction.x, direction.z)) * 180 / .pi
     }
 }

@@ -1,7 +1,7 @@
 # Wrinklerase
 Menu bar app to eliminate wrinkles by shaming you for having facial expressions
 
-It checks the webcam three times a second with [MediaPipe Face Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker) and puts a banner on screen for as long as you hold an expression that forms lines:
+It checks the webcam three times a second with Core ML and puts a banner on screen for as long as you hold an expression that forms lines:
 
 | Toggle | Expression | Default |
 | --- | --- | --- |
@@ -17,7 +17,7 @@ Allow camera access, then choose **Calibrate to My Face** from the menu bar icon
 
 ## Build it yourself
 
-Requires Xcode 26 or later. The first build downloads MediaPipe and Sparkle, which can take several minutes.
+Requires Xcode 26 or later. The first build downloads Sparkle.
 
 Open `Wrinklerase.xcodeproj` and press Run, or:
 
@@ -33,16 +33,16 @@ The `Wrinklerase App Store` scheme builds the same app without [Sparkle](https:/
 
 ## Privacy
 
-Frames are analyzed in memory and discarded. The app is sandboxed without network access, which also blocks MediaPipe's usage telemetry. Update checks are optional and run in Sparkle's separate downloader process, which contacts GitHub. The camera turns off when monitoring is paused, the screen is locked, or the display sleeps.
+Frames are analyzed in memory and discarded. The app is sandboxed without network access. Update checks are optional and run in Sparkle's separate downloader process, which contacts GitHub. The camera turns off when monitoring is paused, the screen is locked, or the display sleeps.
 
 ## Code
 
-- `Wrinklerase/Core`: MediaPipe wrapper, scoring, calibration, and hold detection. No UI or camera code.
+- `Wrinklerase/Core`: face analysis, scoring, calibration, and hold detection. No UI or camera code.
 - `Wrinklerase/App`: camera capture, menu, and warning banner.
-- `scripts`: builds releases for direct download and the App Store. See [RELEASING.md](RELEASING.md).
+- `scripts`: builds releases for direct download and the App Store, described in [RELEASING.md](RELEASING.md), and converts the face models.
 - `docs`: the marketing page, a static site served by GitHub Pages. Preview it by opening `docs/index.html`.
 - `WrinkleraseTests`: tests for Core. They never open the camera. Run them with `xcodebuild test` or ⌘U.
 
 ## License
 
-[MIT](LICENSE). The app includes Google's MediaPipe, which has [its own license](Wrinklerase/Resources/MediaPipe-LICENSE.txt), and `face_landmarker.task` from [litert-community/MediaPipe-FaceLandmarker](https://huggingface.co/litert-community/MediaPipe-FaceLandmarker).
+[MIT](LICENSE). The face models come from Google's [MediaPipe Face Landmarker](https://huggingface.co/litert-community/MediaPipe-FaceLandmarker) and have [their own license](Wrinklerase/Resources/FaceModels-LICENSE.txt). `scripts/convert-models.py` converts them to Core ML. The app doesn't include the MediaPipe library, which has usage reporting built in.
