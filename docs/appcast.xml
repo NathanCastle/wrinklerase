@@ -1,0 +1,23 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>Wrinklerase</title>
+        <item>
+            <title>1.1</title>
+            <pubDate>Fri, 25 Dec 2026 22:56:04 -0500</pubDate>
+            <link>https://nathancastle.github.io/wrinklerase/</link>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- Wrinklerase can now check for updates and install them, using [Sparkle](https://sparkle-project.org). Automatic checks are optional.
+- Notarized by Apple, so macOS no longer blocks it the first time you open it.
+- Has an icon. It isn’t smiling, and neither should you.
+- Uses up to a third less CPU, mostly by no longer redrawing the menu while it’s closed.
+- No longer lowers the camera’s resolution for other apps, which could blur a video call already in progress.
+- If you’re upgrading from 1.0, macOS will ask to let Wrinklerase use data from the previous version, and to allow the camera again. This is because the app is now signed with an Apple developer certificate.
+]]></description>
+            <enclosure url="https://github.com/NathanCastle/wrinklerase/releases/download/v1.1/Wrinklerase.dmg" length="21591769" type="application/octet-stream" sparkle:edSignature="C0UvBbre4v8oXhPXc+RrHFY0I0XIHBteEY3ablFuGGQ3nc9eV2K6cf0E6hM3x1H+yhD6UJQ4Q06cpGeiaTepCw=="/>
+        </item>
+    </channel>
+</rss>
