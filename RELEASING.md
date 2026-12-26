@@ -32,16 +32,42 @@ There are two builds of the same code:
 
 ## Every release
 
-In the project's build settings, raise `MARKETING_VERSION` (what people see) and `CURRENT_PROJECT_VERSION` (must go up every time: Sparkle and the App Store both compare it). Test the app before publishing it.
+In Claude Code, type `/release`. It drafts the version and notes, runs the steps below, and waits for your approval before publishing.
+
+To do it by hand:
 
 ### Direct download
 
-1. Write `release-notes/<version>.md`, and add the same notes to the Release notes section of `docs/index.html`.
-2. Run `scripts/make-dmg.sh`. It signs, notarizes, and staples the DMG, then writes `docs/appcast.xml`.
-3. Commit everything except `docs/appcast.xml` and push, then run the `gh release create` command that the script prints.
-4. Commit and push `docs/appcast.xml`. This is what offers the update to people, so it goes last. Don't change the DMG after this: the feed holds its signature.
+1. In the project's build settings, raise `MARKETING_VERSION` (what people see) and `CURRENT_PROJECT_VERSION` (must go up every time: Sparkle and the App Store both compare it).
+2. Write `release-notes/<version>.md`, then run `scripts/site-notes.py` to copy the notes to the website.
+3. Commit, but don't push yet.
+4. Run `scripts/release.sh build`. It checks that everything is ready, runs the tests, then signs, notarizes, and staples the DMG and writes `docs/appcast.xml`. Nothing is published.
+5. Install the DMG and try it.
+6. Run `scripts/release.sh publish`. It pushes the source, creates the GitHub release, checks that the public download is the DMG you tried, then pushes the feed. The feed goes last because it is what offers the update to people. If it stops partway, run it again.
 
-To try the DMG without a certificate, run `scripts/make-dmg.sh --local`.
+Never replace the DMG on a published release: the feed holds its signature. Ship a fix as a new version.
+
+`scripts/release.sh check` reports what would block a release. To try the DMG without a certificate, run `scripts/make-dmg.sh --local`.
+
+### Testing an update
+
+Do this before publishing if Sparkle, signing, entitlements, or the bundle ID changed. A broken updater can't be fixed by an update.
+
+1. Install the previous version from [Releases](https://github.com/NathanCastle/wrinklerase/releases), open it once, and quit.
+2. After `scripts/release.sh build`, make a feed that points to this Mac, and serve it. Changing the URL doesn't affect the signature, which covers only the DMG:
+
+   ```sh
+   sed 's|https://github.com/[^"]*/Wrinklerase.dmg|http://localhost:8788/Wrinklerase.dmg|' docs/appcast.xml > .build/release/updates/appcast.xml
+   python3 -m http.server 8788 --bind 127.0.0.1 --directory .build/release/updates
+   ```
+
+3. In another terminal, point the installed app at it, then choose **Check for Updates…** in the menu:
+
+   ```sh
+   defaults write com.nathancastle.wrinklerase SUFeedURL http://localhost:8788/appcast.xml
+   ```
+
+4. Afterwards, go back to the real feed with `defaults delete com.nathancastle.wrinklerase SUFeedURL`.
 
 ### App Store
 
@@ -73,3 +99,9 @@ Likely objections:
 - **Health claims (guideline 1.4.1).** Describe what it does ("reminds you when you raise your eyebrows"), not what it prevents. Don't carry over the site's before-and-after pictures or its line about getting rid of laugh lines. Lifestyle is a safer category than Health & Fitness.
 - **Joke apps (1.1.6) and minimal apps (4.2).** Present it as a working expression reminder with calibration and sensitivity controls.
 - **Trademarks.** Don't use "Botox" in the name, keywords, or description.
+
+## Troubleshooting
+
+- **"0 valid identities found", but the certificate is in Keychain Access.** Apple's intermediate certificate is probably missing. Download [Developer ID - G2](https://www.apple.com/certificateauthority/DeveloperIDG2CA.cer) and open it to add it to your login keychain. Don't change its trust settings.
+- **A stream of keychain prompts during the build.** Every framework and helper is signed separately, and each asks to use your key. Check that the prompt names `codesign`, or `generate_appcast` for the Sparkle key, then enter your login password and click **Always Allow**. The tradeoff is that anything running as you can then use that tool to sign with the key.
+- **People upgrading from 1.0 are asked about data from a previous version, and about the camera again.** Expected: 1.0 wasn't signed with a certificate. Later versions share a signature, so it shouldn't happen again.
