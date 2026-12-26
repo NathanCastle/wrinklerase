@@ -1,7 +1,12 @@
 import SwiftUI
 
 struct MenuView: View {
+    private static let privacyPolicy = URL(string: "https://nathancastle.github.io/wrinklerase/privacy.html")!
+
     @Bindable var model: AppModel
+    #if SPARKLE
+    let updater: Updater
+    #endif
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
@@ -16,14 +21,27 @@ struct MenuView: View {
             options
             Divider()
             HStack {
+                Link("Privacy Policy", destination: Self.privacyPolicy)
+                    .font(.caption)
                 Spacer()
+                #if SPARKLE
+                Button(updater.availableVersion.map { "Update to \($0)…" } ?? "Check for Updates…") {
+                    updater.checkForUpdates()
+                }
+                #endif
                 Button("Quit") { NSApp.terminate(nil) }
                     .keyboardShortcut("q")
             }
         }
         .padding(16)
         .frame(width: 320)
-        .onAppear { model.menuOpened() }
+        .background(WindowVisibilityReader { model.menuVisibilityChanged($0) })
+        .onAppear {
+            model.menuOpened()
+            #if SPARKLE
+            updater.refresh()
+            #endif
+        }
     }
 
     private var header: some View {
@@ -109,6 +127,52 @@ struct MenuView: View {
             Toggle(
                 "Open at login",
                 isOn: Binding(get: { model.launchAtLogin }, set: { model.setLaunchAtLogin($0) }))
+            #if SPARKLE
+            Toggle(
+                "Check for updates automatically",
+                isOn: Binding(get: { updater.checksAutomatically }, set: { updater.setChecksAutomatically($0) }))
+            #endif
+        }
+    }
+}
+
+/// Reports when the window containing it is shown or hidden. A menu bar extra keeps
+/// its window and views when it closes, so the window itself is the reliable source.
+private struct WindowVisibilityReader: NSViewRepresentable {
+    let onChange: @MainActor (Bool) -> Void
+
+    func makeNSView(context: Context) -> ReaderView { ReaderView(onChange: onChange) }
+    func updateNSView(_ view: ReaderView, context: Context) {}
+
+    final class ReaderView: NSView {
+        private let onChange: @MainActor (Bool) -> Void
+        private var isShown = false
+
+        init(onChange: @escaping @MainActor (Bool) -> Void) {
+            self.onChange = onChange
+            super.init(frame: .zero)
+        }
+
+        @available(*, unavailable) required init?(coder: NSCoder) { fatalError() }
+
+        override func viewWillMove(toWindow newWindow: NSWindow?) {
+            let center = NotificationCenter.default
+            center.removeObserver(self, name: NSWindow.didChangeOcclusionStateNotification, object: nil)
+            if let newWindow {
+                center.addObserver(
+                    self, selector: #selector(update),
+                    name: NSWindow.didChangeOcclusionStateNotification, object: newWindow)
+            }
+        }
+
+        override func viewDidMoveToWindow() { update() }
+
+        @objc private func update() {
+            let isShown = window?.occlusionState.contains(.visible) ?? false
+            guard isShown != self.isShown else { return }
+            self.isShown = isShown
+            // Not during a SwiftUI update, which this can be called from.
+            DispatchQueue.main.async { [onChange] in onChange(isShown) }
         }
     }
 }

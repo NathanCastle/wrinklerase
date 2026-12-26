@@ -120,6 +120,10 @@ header, .hero { color: var(--paper); }
 .questions dt { font-weight: 900; font-size: 1.3rem; line-height: 1.3; margin-bottom: 8px; }
 .questions dd { margin: 0; }
 
+.releases { background: var(--pale); }
+.releases h3 { margin-top: 40px; }
+.releases ul { margin-top: 12px; padding-left: 1.2em; max-width: 60ch; }
+
 .last { background: var(--blue); color: var(--paper); }
 .last .button { background: var(--red); color: var(--paper); border-color: var(--paper); }
 .last .button:hover { background: var(--ink); }

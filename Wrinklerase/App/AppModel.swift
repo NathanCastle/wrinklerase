@@ -37,6 +37,8 @@ final class AppModel {
         }
     }
     private(set) var status = Status.off
+    /// Shown by the meters. Only updated while the menu is open, because SwiftUI
+    /// keeps rendering the menu's contents after it closes.
     private(set) var levels = ExpressionValues.zero
     private(set) var active: Set<Expression> = []
     private(set) var calibration = CalibrationState.idle
@@ -44,6 +46,7 @@ final class AppModel {
     private(set) var cameras: [AVCaptureDevice] = []
     private(set) var launchAtLogin = SMAppService.mainApp.status == .enabled
 
+    @ObservationIgnored private var isMenuVisible = false
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private let overlay = WarningOverlay()
     @ObservationIgnored private var detector = ExpressionDetector()
@@ -140,7 +143,8 @@ final class AppModel {
         }
 
         status = .watching
-        levels = baseline.levels(for: reading)
+        let levels = baseline.levels(for: reading)
+        if isMenuVisible { self.levels = levels }
         let started = detector.update(
             levels: levels, at: ProcessInfo.processInfo.systemUptime, settings: settings.detection)
         if active != detector.active {
@@ -211,6 +215,11 @@ final class AppModel {
         today.rollOver()
         launchAtLogin = SMAppService.mainApp.status == .enabled
         if status == .cameraDenied, AVCaptureDevice.authorizationStatus(for: .video) == .authorized { restart() }
+    }
+
+    func menuVisibilityChanged(_ isVisible: Bool) {
+        isMenuVisible = isVisible
+        if !isVisible { levels = .zero }
     }
 
     func setLaunchAtLogin(_ enabled: Bool) {

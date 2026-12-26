@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Sparkle settings, merged into the generated Info.plist. The App Store
+	     target doesn't use this file. SUEnableAutomaticChecks is left out so
+	     that Sparkle asks before it ever checks for updates by itself. -->
+	<key>SUFeedURL</key>
+	<string>https://nathancastle.github.io/wrinklerase/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>RrZEQgTd1uJFVrllVlzmRMIr2uW9FL8iz8pzM4qNNYQ=</string>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>SUEnableInstallerLauncherService</key>
+	<true/>
+	<key>SUEnableDownloaderService</key>
+	<true/>
+</dict>
+</plist>

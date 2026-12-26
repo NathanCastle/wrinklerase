@@ -10,7 +10,12 @@
 		DB0700000000000000000002 = {isa = PBXBuildFile; productRef = DB070000000000000000001F; };
 		DB0700000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Wrinklerase.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DB0700000000000000000004 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WrinkleraseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		DB0700000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Config/Wrinklerase.entitlements; sourceTree = "<group>"; };
+		DB0700000000000000000050 = {isa = PBXBuildFile; productRef = DB0700000000000000000051; };
+		DB0700000000000000000052 = {isa = PBXBuildFile; productRef = DB0700000000000000000053; };
+		DB0700000000000000000054 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Wrinklerase.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DB0700000000000000000005 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Config/Direct.entitlements; sourceTree = "<group>"; };
+		DB0700000000000000000055 = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Config/AppStore.entitlements; sourceTree = "<group>"; };
+		DB0700000000000000000056 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Config/Direct-Info.plist"; sourceTree = "<group>"; };
 		DB0700000000000000000006 = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		DB070000000000000000000A /* App */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -34,12 +39,12 @@
 		};
 		DB070000000000000000000E = {
 			isa = PBXGroup;
-			children = (DB0700000000000000000006, DB070000000000000000000A, DB070000000000000000000B, DB070000000000000000000C, DB0700000000000000000005, DB070000000000000000000D, DB070000000000000000000F);
+			children = (DB0700000000000000000006, DB070000000000000000000A, DB070000000000000000000B, DB070000000000000000000C, DB0700000000000000000005, DB0700000000000000000056, DB0700000000000000000055, DB070000000000000000000D, DB070000000000000000000F);
 			sourceTree = "<group>";
 		};
 		DB070000000000000000000F = {
 			isa = PBXGroup;
-			children = (DB0700000000000000000003, DB0700000000000000000004);
+			children = (DB0700000000000000000003, DB0700000000000000000054, DB0700000000000000000004);
 			name = Products;
 			sourceTree = "<group>";
 		};
@@ -52,7 +57,7 @@
 		DB0700000000000000000015 = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
-			files = (DB0700000000000000000001);
+			files = (DB0700000000000000000001, DB0700000000000000000050);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		DB0700000000000000000016 = {
@@ -87,9 +92,40 @@
 			dependencies = ();
 			fileSystemSynchronizedGroups = (DB070000000000000000000A, DB070000000000000000000B, DB070000000000000000000C);
 			name = Wrinklerase;
-			packageProductDependencies = (DB070000000000000000001E);
+			packageProductDependencies = (DB070000000000000000001E, DB0700000000000000000051);
 			productName = Wrinklerase;
 			productReference = DB0700000000000000000003;
+			productType = "com.apple.product-type.application";
+		};
+		DB0700000000000000000057 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB0700000000000000000058 = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (DB0700000000000000000052);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB0700000000000000000059 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = ();
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DB070000000000000000005A /* Wrinklerase App Store */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DB070000000000000000005B;
+			buildPhases = (DB0700000000000000000057, DB0700000000000000000058, DB0700000000000000000059);
+			buildRules = ();
+			dependencies = ();
+			fileSystemSynchronizedGroups = (DB070000000000000000000A, DB070000000000000000000B, DB070000000000000000000C);
+			name = "Wrinklerase App Store";
+			packageProductDependencies = (DB0700000000000000000053);
+			productName = Wrinklerase;
+			productReference = DB0700000000000000000054;
 			productType = "com.apple.product-type.application";
 		};
 		DB0700000000000000000029 /* WrinkleraseTests */ = {
@@ -114,17 +150,32 @@
 			knownRegions = (en, Base);
 			mainGroup = DB070000000000000000000E;
 			minimizedProjectReferenceProxies = 1;
-			packageReferences = (DB0700000000000000000020);
+			packageReferences = (DB0700000000000000000020, DB070000000000000000005C);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = DB070000000000000000000F;
 			projectDirPath = "";
 			projectRoot = "";
-			targets = (DB0700000000000000000028, DB0700000000000000000029);
+			targets = (DB0700000000000000000028, DB070000000000000000005A, DB0700000000000000000029);
 		};
 		DB0700000000000000000020 = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/google-ai-edge/mediapipe";
 			requirement = { kind = exactVersion; version = 1.5.0; };
+		};
+		DB070000000000000000005C = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = { kind = exactVersion; version = 2.11.1; };
+		};
+		DB0700000000000000000051 = {
+			isa = XCSwiftPackageProductDependency;
+			package = DB070000000000000000005C;
+			productName = Sparkle;
+		};
+		DB0700000000000000000053 = {
+			isa = XCSwiftPackageProductDependency;
+			package = DB0700000000000000000020;
+			productName = MediaPipeTasksVision;
 		};
 		DB070000000000000000001E = {
 			isa = XCSwiftPackageProductDependency;
@@ -143,13 +194,13 @@
 				ARCHS = arm64;
 				CLANG_ENABLE_MODULES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
@@ -165,11 +216,11 @@
 				ARCHS = arm64;
 				CLANG_ENABLE_MODULES = YES;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
@@ -180,12 +231,38 @@
 		DB070000000000000000003E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/Wrinklerase.entitlements;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Direct.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Direct-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Wrinklerase";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Wrinklerase watches your facial expressions to warn you about ones that form wrinkles. Video is analyzed on this Mac and never saved or sent anywhere.";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nathancastle.wrinklerase";
+				PRODUCT_MODULE_NAME = Wrinklerase;
+				PRODUCT_NAME = "Wrinklerase";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SPARKLE";
+			};
+			name = Debug;
+		};
+		DB070000000000000000005D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/AppStore.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Wrinklerase";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Wrinklerase watches your facial expressions to warn you about ones that form wrinkles. Video is analyzed on this Mac and never saved or sent anywhere.";
@@ -199,12 +276,38 @@
 		DB070000000000000000003F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = Config/Wrinklerase.entitlements;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/Direct.entitlements;
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Config/Direct-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Wrinklerase";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
+				INFOPLIST_KEY_LSUIElement = YES;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Wrinklerase watches your facial expressions to warn you about ones that form wrinkles. Video is analyzed on this Mac and never saved or sent anywhere.";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.nathancastle.wrinklerase";
+				PRODUCT_MODULE_NAME = Wrinklerase;
+				PRODUCT_NAME = "Wrinklerase";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) SPARKLE";
+			};
+			name = Release;
+		};
+		DB070000000000000000005E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Config/AppStore.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Wrinklerase";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.healthcare-fitness";
 				INFOPLIST_KEY_LSUIElement = YES;
 				INFOPLIST_KEY_NSCameraUsageDescription = "Wrinklerase watches your facial expressions to warn you about ones that form wrinkles. Video is analyzed on this Mac and never saved or sent anywhere.";
@@ -248,6 +351,12 @@
 		DB0700000000000000000033 = {
 			isa = XCConfigurationList;
 			buildConfigurations = (DB070000000000000000003E, DB070000000000000000003F);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DB070000000000000000005B = {
+			isa = XCConfigurationList;
+			buildConfigurations = (DB070000000000000000005D, DB070000000000000000005E);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};

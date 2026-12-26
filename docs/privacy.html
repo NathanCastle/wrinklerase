@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrinklerase privacy policy</title>
+<meta name="description" content="What Wrinklerase does with your camera and your face data: it analyzes them on your Mac and sends nothing anywhere.">
+<link rel="stylesheet" href="style.css?v=1.1">
+<style>
+  .policy { background: var(--paper); }
+  .policy h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+  .policy h2 { font-size: 1.6rem; margin-top: 44px; }
+  .policy p { margin-top: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="wordmark" href="./">Wrinklerase</a>
+  <a class="get" href="./#get">Get the app</a>
+</header>
+
+<main>
+<section class="policy">
+  <h1>Privacy policy</h1>
+  <p>Last updated December 25, 2026.</p>
+  <p><strong>Wrinklerase doesn’t collect any data about you.</strong> It has no accounts, analytics, or ads, and it doesn’t send your video or face data to the developer or anyone else.</p>
+
+  <h2>Camera and face data</h2>
+  <p>While monitoring is on, the app looks at about three camera frames a second. For each one, it uses Google’s MediaPipe library, running on your Mac, to estimate your facial expression and which way your head is turned. That is used only to decide whether to show you a warning. It isn’t used to identify you.</p>
+  <p>Frames and the measurements made from them stay in memory and are discarded right after. They are never saved, uploaded, or shared with anyone, including Google.</p>
+  <p>The camera is off while the app is paused, the screen is locked, or the display is asleep.</p>
+
+  <h2>What’s stored on your Mac</h2>
+  <p>The app saves your settings, today’s count of each expression, and, if you calibrate it, a few numbers describing your relaxed face: a score for each expression and the angle of your head. They stay on your Mac until you delete them. To delete them, quit the app and remove the folder <code>~/Library/Containers/com.nathancastle.wrinklerase</code>.</p>
+
+  <h2>Network access</h2>
+  <p>The app doesn’t have macOS’s permission to use the network, which also blocks the usage reporting built into MediaPipe.</p>
+  <p>The version downloaded from this site can check for updates, either when you ask or, if you agree, about once a day. A separate helper, Sparkle, does this by downloading a file from GitHub, so GitHub sees your IP address and the app’s version, as it would for any download. It never has access to your camera or face data. <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a> covers what it does with that. The App Store version doesn’t include this, because the App Store handles its updates.</p>
+
+  <h2>Turning off camera access</h2>
+  <p>You can take away camera access at any time in System Settings &gt; Privacy &amp; Security &gt; Camera.</p>
+
+  <h2>Questions and changes</h2>
+  <p>Ask at <a href="https://github.com/NathanCastle/wrinklerase/issues">github.com/NathanCastle/wrinklerase/issues</a>. Any change to this policy will be posted on this page with a new date.</p>
+</section>
+</main>
+
+</body>
+</html>

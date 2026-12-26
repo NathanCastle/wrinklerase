@@ -6,7 +6,11 @@ struct WrinkleraseApp: App {
 
     var body: some Scene {
         MenuBarExtra {
+            #if SPARKLE
+            MenuView(model: delegate.model, updater: delegate.updater)
+            #else
             MenuView(model: delegate.model)
+            #endif
         } label: {
             MenuBarIcon(model: delegate.model)
         }
@@ -17,9 +21,15 @@ struct WrinkleraseApp: App {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let model = AppModel()
+    #if SPARKLE
+    let updater = Updater()
+    #endif
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         model.launch()
+        #if SPARKLE
+        updater.start()
+        #endif
     }
 }
 

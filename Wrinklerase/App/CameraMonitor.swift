@@ -11,7 +11,7 @@ final class CameraMonitor: NSObject, @unchecked Sendable {
         case failed(String)
     }
 
-    private static let sampleInterval = 1.0 / 3
+    private static let samplesPerSecond: Int32 = 3
 
     private let queue = DispatchQueue(label: "camera-monitor", qos: .utility)
     private let onEvent: @MainActor @Sendable (Event) -> Void
@@ -64,12 +64,18 @@ final class CameraMonitor: NSObject, @unchecked Sendable {
             return
         }
         session.beginConfiguration()
-        if session.canSetSessionPreset(.vga640x480) { session.sessionPreset = .vga640x480 }
         session.addInput(input)
         session.addOutput(output)
+        // Don't set a session preset or an output size. Either makes macOS change the
+        // camera's format for every app, dropping a video call in progress to VGA.
         output.videoSettings = [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA]
         output.alwaysDiscardsLateVideoFrames = true
         output.setSampleBufferDelegate(self, queue: queue)
+        // Limits only this app's feed. Lowering the camera's own frame rate could
+        // affect other apps using it, such as a video call.
+        if let connection = output.connection(with: .video), connection.isVideoMinFrameDurationSupported {
+            connection.videoMinFrameDuration = CMTime(value: 1, timescale: Self.samplesPerSecond)
+        }
         session.commitConfiguration()
 
         errorObserver = NotificationCenter.default.addObserver(
@@ -103,10 +109,10 @@ extension CameraMonitor: AVCaptureVideoDataOutputSampleBufferDelegate {
     func captureOutput(
         _ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection
     ) {
-        // Frames are skipped here rather than by lowering the camera's frame rate,
-        // which could affect other apps using the camera, such as a video call.
+        // For cameras that ignore the frame rate limit. The slack keeps slightly
+        // early frames from cameras that honor it.
         let now = ProcessInfo.processInfo.systemUptime
-        guard session != nil, now - lastSampleTime >= Self.sampleInterval,
+        guard session != nil, now - lastSampleTime >= 0.9 / Double(Self.samplesPerSecond),
             let analyzer, let frame = sampleBuffer.imageBuffer
         else { return }
         lastSampleTime = now
