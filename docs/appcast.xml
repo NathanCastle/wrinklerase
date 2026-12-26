@@ -3,21 +3,20 @@
     <channel>
         <title>Wrinklerase</title>
         <item>
-            <title>1.1</title>
-            <pubDate>Fri, 25 Dec 2026 22:56:04 -0500</pubDate>
+            <title>1.2</title>
+            <pubDate>Sat, 26 Dec 2026 00:45:23 -0500</pubDate>
             <link>https://nathancastle.github.io/wrinklerase/</link>
-            <sparkle:version>2</sparkle:version>
-            <sparkle:shortVersionString>1.1</sparkle:shortVersionString>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Wrinklerase can now check for updates and install them, using [Sparkle](https://sparkle-project.org). Automatic checks are optional.
-- Notarized by Apple, so macOS no longer blocks it the first time you open it.
-- Has an icon. It isn’t smiling, and neither should you.
-- Uses up to a third less CPU, mostly by no longer redrawing the menu while it’s closed.
-- No longer lowers the camera’s resolution for other apps, which could blur a video call already in progress.
-- If you’re upgrading from 1.0, macOS will ask to let Wrinklerase use data from the previous version, and to allow the camera again. This is because the app is now signed with an Apple developer certificate.
+            <description sparkle:format="markdown"><![CDATA[- No longer contains Google’s MediaPipe library, which has usage reporting built in. macOS was already blocking it from sending anything. Now there’s nothing to block.
+- Uses about a quarter less CPU to read your face.
+- About a fifth of its previous size. If only wrinkles worked that way.
+- Should be better at spotting you when you’re wearing a mask or sitting far from the camera. A mask hides your mouth, not your forehead.
+- Your calibration carries over, so there’s no need to redo it.
 ]]></description>
-            <enclosure url="https://github.com/NathanCastle/wrinklerase/releases/download/v1.1/Wrinklerase.dmg" length="21591769" type="application/octet-stream" sparkle:edSignature="C0UvBbre4v8oXhPXc+RrHFY0I0XIHBteEY3ablFuGGQ3nc9eV2K6cf0E6hM3x1H+yhD6UJQ4Q06cpGeiaTepCw=="/>
+            <enclosure url="https://github.com/NathanCastle/wrinklerase/releases/download/v1.2/Wrinklerase.dmg" length="5107825" type="application/octet-stream" sparkle:edSignature="c4XNr8a/mOhkniY9hq2L3mXXusZU3h37OXoDaBHzyNWksE7kHS3iXZNQC111xFL2w+cZ6CqZP/3gNUzodZQvDQ=="/>
         </item>
     </channel>
 </rss>
