@@ -194,6 +194,14 @@
 <section class="releases" id="release-notes">
   <h2>Release notes</h2>
   <!-- release-notes:start -->
+  <h3>Version 1.2</h3>
+  <ul>
+    <li>No longer contains Google’s MediaPipe library, which has usage reporting built in. macOS was already blocking it from sending anything. Now there’s nothing to block.</li>
+    <li>Uses about a quarter less CPU to read your face.</li>
+    <li>About a fifth of its previous size. If only wrinkles worked that way.</li>
+    <li>Should be better at spotting you when you’re wearing a mask or sitting far from the camera. A mask hides your mouth, not your forehead.</li>
+    <li>Your calibration carries over, so there’s no need to redo it.</li>
+  </ul>
   <h3>Version 1.1</h3>
   <ul>
     <li>Wrinklerase can now check for updates and install them, using <a href="https://sparkle-project.org">Sparkle</a>. Automatic checks are optional.</li>
